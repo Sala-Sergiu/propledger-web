@@ -1,0 +1,74 @@
+<header class="sticky top-0 z-50 bg-stone-950/90 backdrop-blur-sm border-b border-stone-800">
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <a routerLink="/" (click)="closeMenu()"
+         class="flex items-center gap-2 text-amber-400 font-bold text-lg tracking-tight">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        PropLedger
+      </a>
+
+      <!-- Desktop links -->
+      <div class="hidden md:flex items-center gap-6">
+        <a routerLink="/" fragment="features"
+           class="text-sm text-stone-400 hover:text-stone-100 transition-colors">Features</a>
+        <a routerLink="/pricing" routerLinkActive="text-stone-100"
+           class="text-sm text-stone-400 hover:text-stone-100 transition-colors">Pricing</a>
+        <a routerLink="/blog" routerLinkActive="text-stone-100"
+           class="text-sm text-stone-400 hover:text-stone-100 transition-colors">Blog</a>
+        <a routerLink="/contact" routerLinkActive="text-stone-100"
+           class="text-sm text-stone-400 hover:text-stone-100 transition-colors">Contact</a>
+      </div>
+
+      <!-- Desktop CTA -->
+      <div class="hidden md:flex items-center gap-4">
+        <a href="https://app.propledger.com"
+           class="text-sm text-stone-400 hover:text-stone-100 transition-colors">Login</a>
+        <a routerLink="/contact"
+           class="inline-flex items-center px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 text-sm font-semibold transition-colors">
+          Join early access
+        </a>
+      </div>
+
+      <!-- Mobile toggle -->
+      <button class="md:hidden p-2 rounded-md text-stone-400 hover:text-stone-100 hover:bg-stone-800 transition-colors"
+              (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()" aria-label="Toggle menu">
+        @if (menuOpen()) {
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+        } @else {
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        }
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    @if (menuOpen()) {
+    <div class="md:hidden border-t border-stone-800 py-4 flex flex-col gap-1">
+      <a routerLink="/" fragment="features" (click)="closeMenu()"
+         class="px-2 py-2 text-sm text-stone-400 hover:text-stone-100 transition-colors">Features</a>
+      <a routerLink="/pricing" (click)="closeMenu()"
+         class="px-2 py-2 text-sm text-stone-400 hover:text-stone-100 transition-colors">Pricing</a>
+      <a routerLink="/blog" (click)="closeMenu()"
+         class="px-2 py-2 text-sm text-stone-400 hover:text-stone-100 transition-colors">Blog</a>
+      <a routerLink="/contact" (click)="closeMenu()"
+         class="px-2 py-2 text-sm text-stone-400 hover:text-stone-100 transition-colors">Contact</a>
+      <hr class="border-stone-800 my-2" />
+      <a href="https://app.propledger.com" (click)="closeMenu()"
+         class="px-2 py-2 text-sm text-stone-400 hover:text-stone-100 transition-colors">Login</a>
+      <a routerLink="/contact" (click)="closeMenu()"
+         class="mt-1 inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 text-sm font-semibold transition-colors">
+        Join early access
+      </a>
+    </div>
+    }
+  </nav>
+</header>
